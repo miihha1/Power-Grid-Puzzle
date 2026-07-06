@@ -1,0 +1,12 @@
+{
+  "name": "Power Grid",
+  "short_name": "PowerGrid",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0f172a",
+  "icons": [
+      { "src": "img/icon.png", "sizes": "512x512", "type": "image/png" }
+    ]
+
+}

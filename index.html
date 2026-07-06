@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>⚡ Power Grid</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" href="img/icon.png">
+</head>
+
+<body>
+<div id="rotateOverlay" class="rotateOverlay" aria-hidden="true">
+    <div class="rotateCard">
+        <h2>Rotate your device</h2>
+        <p>For the best experience, please switch to landscape mode.</p>
+    </div>
+</div>
+<header class="topbar">
+    <div class="brand">⚡ Power Grid</div>
+
+    <div class="right">
+        <div class="chip" id="uiStatus">Status: —</div>
+        <div class="chip" id="uiLevel">Level: —</div>
+
+        <button class="btn" id="btnPrev" title="Previous level">◀</button>
+        <button class="btn" id="btnNext" title="Next level">▶</button>
+        <button class="btn" id="btnRandom" title="Random (no repeats)">🎲 Random</button>
+    </div>
+</header>
+
+<main class="layout">
+
+    <aside class="panel controlsPanel">
+        <div class="panel-screws"></div>
+        <h2>Controls</h2>
+
+        <div class="row" style="flex-wrap: wrap; gap: 6px;">
+            <button class="btn success" id="btnStart">Start</button>
+            <button class="btn" id="btnPause">Pause</button>
+            <button class="btn danger" id="btnRestart">Restart</button>
+            <button id="hintBtn" class="btn">Hint</button>
+
+            <button
+                class="btn hidden"
+                id="btnNextLevel"
+                style="width:100%; margin-top:10px; background:#22c55e;">
+                Next Level ▶
+            </button>
+        </div>
+
+        <div class="chip">Time: <span id="uiTime">00:00</span></div>
+        <div class="chip">Plays: <span id="uiPlays">0</span></div>
+        <div class="chip">Best: <span id="uiBest">—</span></div>
+
+        <hr />
+
+        <h3 class="h3">How to play</h3>
+        <ul class="muted">
+            <li>Press <b>Start</b> to begin</li>
+            <li>Drag tiles to move or swap</li>
+            <li>Tap tile to rotate 90°</li>
+            <li>Connect <b>Source</b> to <b>Consumer</b></li>
+        </ul>
+
+        <div class="muted small">
+            Random won’t repeat solved levels until all are completed.
+        </div>
+    </aside>
+
+    <section class="game">
+        <div id="grid" class="grid" aria-label="Game board"></div>
+        <div id="toast" class="toast hidden"></div>
+    </section>
+
+    <section class="panel instructions aboutPanel">
+        <div class="panel-screws"></div>
+
+        <h2>About</h2>
+        <p class="muted">
+            <b>Power Grid</b> is a logic game where you restore an electric network.
+            Rotate and move tiles to connect the source with consumers.
+        </p>
+
+        <hr />
+
+        <h3 class="h3">PWA</h3>
+        <p class="muted small">
+            This game works offline and can be installed on mobile devices
+            via <b>Add to Home Screen</b>.
+        </p>
+    </section>
+
+</main>
+
+<div id="hintBackdrop" class="modalBackdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+        <div class="modalHeader">
+            <div class="modalTitle">Hint</div>
+            <button id="hintClose" class="btn">Close</button>
+        </div>
+        <div id="hintText" class="modalBody"></div>
+        <div class="modalFooter">
+            <button id="hintNext" class="btn">Next</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js");
+    }
+</script>
+</body>
+</html>

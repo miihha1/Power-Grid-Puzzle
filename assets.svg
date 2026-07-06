@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2f6fb"/>
+            <stop offset="0.32" stop-color="#c7d0d9"/>
+            <stop offset="0.52" stop-color="#eef3f8"/>
+            <stop offset="1" stop-color="#9aa6b2"/>
+        </linearGradient>
+
+        <linearGradient id="metalDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9aa5af"/>
+            <stop offset="1" stop-color="#6a737d"/>
+        </linearGradient>
+
+        <linearGradient id="metalEdge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(255,255,255,0.55)"/>
+            <stop offset="0.55" stop-color="rgba(255,255,255,0.08)"/>
+            <stop offset="1" stop-color="rgba(0,0,0,0.25)"/>
+        </linearGradient>
+
+        <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+            <feColorMatrix type="matrix" values="
+        0 0 0 0 0.55
+        0 0 0 0 0.60
+        0 0 0 0 0.65
+        0 0 0 0.20 0" result="ng"/>
+            <feBlend in="SourceGraphic" in2="ng" mode="overlay"/>
+        </filter>
+
+        <filter id="softShadow" x="-35%" y="-35%" width="170%" height="170%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.3" flood-color="#000" flood-opacity="0.42"/>
+        </filter>
+
+        <filter id="innerShadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feOffset dx="0" dy="2" result="off"/>
+            <feGaussianBlur in="off" stdDeviation="2" result="blur"/>
+            <feComposite in="blur" in2="SourceAlpha" operator="out" result="shadow"/>
+            <feColorMatrix in="shadow" type="matrix" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0.55 0" result="shadow2"/>
+            <feBlend in="SourceGraphic" in2="shadow2" mode="multiply"/>
+        </filter>
+
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.2" result="b"/>
+            <feMerge>
+                <feMergeNode in="b"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <g id="bolt">
+            <circle cx="0" cy="0" r="2.3" fill="#1b1f26" opacity="0.55"/>
+            <circle cx="0" cy="0" r="1.6" fill="rgba(255,255,255,0.35)"/>
+            <circle cx="-0.4" cy="-0.5" r="0.7" fill="rgba(255,255,255,0.55)"/>
+        </g>
+
+        <g id="cap">
+            <rect x="-8" y="-11" width="16" height="22" rx="7" fill="url(#metalDark)" filter="url(#softShadow)"/>
+            <rect x="-6.5" y="-9.5" width="13" height="19" rx="6" fill="url(#metal)" filter="url(#grain)"/>
+            <rect x="-6.5" y="-9.5" width="13" height="19" rx="6" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="0.8"/>
+            <rect x="-6.5" y="-9.5" width="13" height="19" rx="6" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+            <g transform="translate(-3.5,-5.2)"><use href="#bolt"/></g>
+            <g transform="translate(3.5,5.2)"><use href="#bolt"/></g>
+        </g>
+
+        <g id="pipeBody">
+            <rect x="-38" y="-8" width="76" height="16" rx="8" fill="url(#metal)" filter="url(#softShadow)"/>
+            <rect x="-38" y="-8" width="76" height="16" rx="8" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+            <rect x="-36.5" y="-6.5" width="73" height="13" rx="6.5" fill="url(#metalEdge)" opacity="0.85"/>
+            <rect x="-35" y="-5" width="70" height="10" rx="5" fill="rgba(255,255,255,0.10)"/>
+            <g filter="url(#grain)">
+                <rect x="-38" y="-8" width="76" height="16" rx="8" fill="rgba(255,255,255,0.001)"/>
+            </g>
+        </g>
+
+        <g id="hub">
+            <circle cx="0" cy="0" r="15" fill="url(#metalDark)" filter="url(#softShadow)"/>
+            <circle cx="0" cy="0" r="12" fill="url(#metal)" filter="url(#grain)"/>
+            <circle cx="0" cy="0" r="9" fill="rgba(0,0,0,0.20)"/>
+            <g transform="translate(-7,-7)"><use href="#bolt"/></g>
+            <g transform="translate(7,-7)"><use href="#bolt"/></g>
+            <g transform="translate(-7,7)"><use href="#bolt"/></g>
+            <g transform="translate(7,7)"><use href="#bolt"/></g>
+        </g>
+    </defs>
+
+    <symbol id="tile-line" viewBox="0 0 100 100">
+        <g transform="translate(50 50)" filter="url(#innerShadow)">
+            <use href="#pipeBody"/>
+            <g transform="translate(-41 0)"><use href="#cap"/></g>
+            <g transform="translate(41 0)"><use href="#cap"/></g>
+        </g>
+    </symbol>
+
+    <symbol id="tile-corner" viewBox="0 0 100 100">
+        <g transform="translate(50 50)" filter="url(#innerShadow)">
+            <!-- right -->
+            <g transform="translate(20 0)">
+                <rect x="-38" y="-8" width="56" height="16" rx="8" fill="url(#metal)" filter="url(#softShadow)"/>
+                <rect x="-38" y="-8" width="56" height="16" rx="8" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+                <rect x="-36.5" y="-6.5" width="53" height="13" rx="6.5" fill="url(#metalEdge)" opacity="0.85"/>
+                <g filter="url(#grain)"><rect x="-38" y="-8" width="56" height="16" rx="8" fill="rgba(255,255,255,0.001)"/></g>
+                <g transform="translate(20 0)"><use href="#cap"/></g>
+            </g>
+
+            <g transform="translate(0 20) rotate(90)">
+                <rect x="-38" y="-8" width="56" height="16" rx="8" fill="url(#metal)" filter="url(#softShadow)"/>
+                <rect x="-38" y="-8" width="56" height="16" rx="8" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+                <rect x="-36.5" y="-6.5" width="53" height="13" rx="6.5" fill="url(#metalEdge)" opacity="0.85"/>
+                <g filter="url(#grain)"><rect x="-38" y="-8" width="56" height="16" rx="8" fill="rgba(255,255,255,0.001)"/></g>
+                <g transform="translate(20 0)"><use href="#cap"/></g>
+            </g>
+
+            <use href="#hub"/>
+        </g>
+    </symbol>
+
+    <symbol id="tile-tee" viewBox="0 0 100 100">
+        <g transform="translate(50 50)" filter="url(#innerShadow)">
+            <use href="#pipeBody"/>
+            <g transform="translate(-41 0)"><use href="#cap"/></g>
+            <g transform="translate(41 0)"><use href="#cap"/></g>
+
+            <g transform="translate(0 -20) rotate(-90)">
+                <rect x="-38" y="-8" width="56" height="16" rx="8" fill="url(#metal)" filter="url(#softShadow)"/>
+                <rect x="-38" y="-8" width="56" height="16" rx="8" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+                <rect x="-36.5" y="-6.5" width="53" height="13" rx="6.5" fill="url(#metalEdge)" opacity="0.85"/>
+                <g filter="url(#grain)"><rect x="-38" y="-8" width="56" height="16" rx="8" fill="rgba(255,255,255,0.001)"/></g>
+                <g transform="translate(20 0)"><use href="#cap"/></g>
+            </g>
+
+            <use href="#hub"/>
+        </g>
+    </symbol>
+
+    <symbol id="tile-cross" viewBox="0 0 100 100">
+        <g transform="translate(50 50)" filter="url(#innerShadow)">
+            <use href="#pipeBody"/>
+            <g transform="translate(-41 0)"><use href="#cap"/></g>
+            <g transform="translate(41 0)"><use href="#cap"/></g>
+
+            <g transform="rotate(90)">
+                <use href="#pipeBody"/>
+                <g transform="translate(-41 0)"><use href="#cap"/></g>
+                <g transform="translate(41 0)"><use href="#cap"/></g>
+            </g>
+
+            <use href="#hub"/>
+        </g>
+    </symbol>
+
+    <symbol id="tile-source" viewBox="0 0 100 100">
+        <g transform="translate(50 50)">
+            <rect x="-30" y="-30" width="60" height="60" rx="16" fill="rgba(0,0,0,0.22)"/>
+            <rect x="-30" y="-30" width="60" height="60" rx="16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+
+            <circle cx="0" cy="0" r="26" fill="#ffb000" filter="url(#glow)"/>
+            <circle cx="0" cy="0" r="18" fill="#ffd88a" opacity="0.9"/>
+            <circle cx="0" cy="0" r="9" fill="#ffffff"/>
+            <circle cx="0" cy="0" r="30" fill="none" stroke="rgba(255,185,60,0.35)" stroke-width="4"/>
+
+            <g transform="translate(-14,-14)"><use href="#bolt"/></g>
+            <g transform="translate(14,-14)"><use href="#bolt"/></g>
+            <g transform="translate(-14,14)"><use href="#bolt"/></g>
+            <g transform="translate(14,14)"><use href="#bolt"/></g>
+        </g>
+    </symbol>
+
+    <symbol id="tile-consumer" viewBox="0 0 100 100">
+        <g transform="translate(50 50)">
+            <rect x="-30" y="-30" width="60" height="60" rx="16" fill="rgba(0,0,0,0.22)"/>
+            <rect x="-30" y="-30" width="60" height="60" rx="16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+
+            <rect x="-26" y="-26" width="52" height="52" rx="14" fill="#9dff3a" filter="url(#glow)"/>
+            <rect x="-22" y="-22" width="44" height="44" rx="12" fill="#d7ff9f" opacity="0.7"/>
+            <polygon points="-6,-10 14,0 -6,10" fill="#0b1020" opacity="0.92"/>
+            <rect x="-30" y="-30" width="60" height="60" rx="16" fill="none" stroke="rgba(160,255,90,0.35)" stroke-width="4"/>
+
+            <g transform="translate(-14,-14)"><use href="#bolt"/></g>
+            <g transform="translate(14,-14)"><use href="#bolt"/></g>
+            <g transform="translate(-14,14)"><use href="#bolt"/></g>
+            <g transform="translate(14,14)"><use href="#bolt"/></g>
+        </g>
+    </symbol>
+
+    <defs>
+        <linearGradient id="rubber" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a2f38"/>
+            <stop offset="0.5" stop-color="#0f1218"/>
+            <stop offset="1" stop-color="#2a2f38"/>
+        </linearGradient>
+
+        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="rgba(255,255,255,0.0)"/>
+            <stop offset="0.5" stop-color="rgba(255,255,255,0.20)"/>
+            <stop offset="1" stop-color="rgba(255,255,255,0.0)"/>
+        </linearGradient>
+
+        <linearGradient id="redTip" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff5252"/>
+            <stop offset="1" stop-color="#a50000"/>
+        </linearGradient>
+
+        <filter id="cableShadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.45"/>
+        </filter>
+
+        <g id="connector">
+            <rect x="-8" y="-10" width="16" height="20" rx="6" fill="url(#redTip)"/>
+            <rect x="-6" y="-7" width="12" height="14" rx="5" fill="rgba(0,0,0,0.22)"/>
+            <rect x="-7" y="-9" width="14" height="18" rx="6" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        </g>
+
+        <g id="cableBody">
+            <rect x="-43" y="-7" width="86" height="14" rx="7" fill="url(#rubber)" filter="url(#cableShadow)"/>
+            <rect x="-41" y="-6" width="82" height="4" rx="2" fill="url(#shine)" opacity="0.8"/>
+            <rect x="-43" y="-7" width="86" height="14" rx="7" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        </g>
+    </defs>
+
+    <symbol id="tile-line" viewBox="0 0 100 100">
+        <g transform="translate(50 50)">
+            <use href="#cableBody"/>
+            <g transform="translate(-45 0)"><use href="#connector"/></g>
+            <g transform="translate(45 0)"><use href="#connector"/></g>
+        </g>
+    </symbol>
+
+    <symbol id="tile-corner" viewBox="0 0 100 100">
+        <g transform="translate(50 50)">
+            <g transform="translate(22 0)">
+                <rect x="-43" y="-7" width="64" height="14" rx="7" fill="url(#rubber)" filter="url(#cableShadow)"/>
+                <rect x="-41" y="-6" width="60" height="4" rx="2" fill="url(#shine)" opacity="0.8"/>
+                <rect x="-43" y="-7" width="64" height="14" rx="7" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <g transform="translate(24 0)"><use href="#connector"/></g>
+            </g>
+
+            <g transform="translate(0 22) rotate(90)">
+                <rect x="-43" y="-7" width="64" height="14" rx="7" fill="url(#rubber)" filter="url(#cableShadow)"/>
+                <rect x="-41" y="-6" width="60" height="4" rx="2" fill="url(#shine)" opacity="0.8"/>
+                <rect x="-43" y="-7" width="64" height="14" rx="7" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <g transform="translate(24 0)"><use href="#connector"/></g>
+            </g>
+
+            <circle cx="0" cy="0" r="10" fill="#11151c" filter="url(#cableShadow)"/>
+            <circle cx="0" cy="0" r="7.5" fill="rgba(255,255,255,0.06)"/>
+        </g>
+    </symbol>
+</svg>

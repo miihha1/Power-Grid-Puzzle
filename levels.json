@@ -1,0 +1,144 @@
+{
+  "gridSize": 6,
+  "levels": [
+    {
+      "id": "L1",
+      "title": "Easy 1",
+      "difficulty": 1,
+      "hints": "Rotate all lines horizontally to create a straight path.",
+      "tiles": [
+        { "id": "S", "type": "source", "x": 0, "y": 2, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 5, "y": 2, "rotation": 0, "locked": true },
+        { "id": "A", "type": "line", "x": 1, "y": 2, "rotation": 90 },
+        { "id": "B", "type": "line", "x": 2, "y": 2, "rotation": 90 },
+        { "id": "D", "type": "line", "x": 3, "y": 2, "rotation": 90 },
+        { "id": "E", "type": "line", "x": 4, "y": 2, "rotation": 90 }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Easy 2",
+      "difficulty": 1,
+      "hints": "Go right, then down, then right again.",
+      "tiles": [
+        { "id": "S", "type": "source", "x": 0, "y": 1, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 5, "y": 4, "rotation": 0, "locked": true },
+        { "id": "A", "type": "line", "x": 1, "y": 1, "rotation": 90 },
+        { "id": "B", "type": "corner", "x": 2, "y": 1, "rotation": 90 },
+        { "id": "D", "type": "line", "x": 2, "y": 2, "rotation": 0 },
+        { "id": "E", "type": "line", "x": 2, "y": 3, "rotation": 0 },
+        { "id": "F", "type": "corner", "x": 2, "y": 4, "rotation": 0 },
+        { "id": "G", "type": "line", "x": 3, "y": 4, "rotation": 90 },
+        { "id": "H", "type": "line", "x": 4, "y": 4, "rotation": 90 }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Easy 3",
+      "difficulty": 1,
+      "hints": "Go up first, then turn right to reach the consumer.",
+      "tiles": [
+        { "id": "S", "type": "source", "x": 0, "y": 4, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 5, "y": 1, "rotation": 0, "locked": true },
+        { "id": "A", "type": "line", "x": 0, "y": 3, "rotation": 0 },
+        { "id": "B", "type": "line", "x": 0, "y": 2, "rotation": 0 },
+        { "id": "D", "type": "corner", "x": 0, "y": 1, "rotation": 90 },
+        { "id": "E", "type": "line", "x": 1, "y": 1, "rotation": 90 },
+        { "id": "F", "type": "line", "x": 2, "y": 1, "rotation": 90 },
+        { "id": "G", "type": "line", "x": 3, "y": 1, "rotation": 90 },
+        { "id": "H", "type": "line", "x": 4, "y": 1, "rotation": 90 }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Medium 1",
+      "difficulty": 2,
+      "hints": "Zig-zag path: up → left → down → right with extra turn.",
+      "tiles": [
+        { "id": "S", "type": "source", "x": 0, "y": 5, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 5, "y": 0, "rotation": 0, "locked": true },
+        { "id": "A", "type": "corner", "x": 0, "y": 4, "rotation": 90 },
+        { "id": "B", "type": "line", "x": 1, "y": 4, "rotation": 90 },
+        { "id": "D", "type": "corner", "x": 2, "y": 4, "rotation": 180 },
+        { "id": "E", "type": "line", "x": 2, "y": 3, "rotation": 0 },
+        { "id": "F", "type": "line", "x": 2, "y": 2, "rotation": 0 },
+        { "id": "G", "type": "corner", "x": 2, "y": 1, "rotation": 90 },
+        { "id": "H", "type": "line", "x": 3, "y": 1, "rotation": 90 },
+        { "id": "I", "type": "line", "x": 4, "y": 1, "rotation": 90 },
+        { "id": "J", "type": "corner", "x": 5, "y": 1, "rotation": 270 }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Medium 2",
+      "difficulty": 2,
+      "hints": "Two turns required. Build a path around the center.",
+      "tiles": [
+        { "id": "S", "type": "source",   "x": 0, "y": 1, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 5, "y": 3, "rotation": 0, "locked": true },
+
+        { "id": "A", "type": "line",   "x": 1, "y": 2, "rotation": 90 },
+        { "id": "B", "type": "corner", "x": 2, "y": 2, "rotation": 0 },
+        { "id": "D", "type": "line",   "x": 2, "y": 3, "rotation": 0 },
+        { "id": "F", "type": "line",   "x": 3, "y": 4, "rotation": 90 },
+        { "id": "G", "type": "corner", "x": 4, "y": 4, "rotation": 180 },
+        { "id": "H", "type": "line",   "x": 4, "y": 3, "rotation": 0 }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Medium 3",
+      "difficulty": 2,
+      "hints": "Down, right, then up to the consumer.",
+      "tiles": [
+        { "id": "S", "type": "source", "x": 1, "y": 0, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 4, "y": 5, "rotation": 0, "locked": true },
+        { "id": "A", "type": "line", "x": 1, "y": 1, "rotation": 0 },
+        { "id": "B", "type": "line", "x": 1, "y": 2, "rotation": 0 },
+        { "id": "D", "type": "corner", "x": 1, "y": 3, "rotation": 90 },
+        { "id": "E", "type": "line", "x": 2, "y": 3, "rotation": 90 },
+        { "id": "F", "type": "line", "x": 3, "y": 3, "rotation": 90 },
+        { "id": "G", "type": "corner", "x": 4, "y": 3, "rotation": 0 },
+        { "id": "H", "type": "line", "x": 4, "y": 4, "rotation": 0 }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Hard 1",
+      "difficulty": 3,
+      "hints": "Long snake path with multiple turns across the grid.",
+      "tiles": [
+        { "id": "S", "type": "source", "x": 0, "y": 0, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 5, "y": 5, "rotation": 0, "locked": true },
+        { "id": "A", "type": "corner", "x": 0, "y": 1, "rotation": 90 },
+        { "id": "B", "type": "line", "x": 1, "y": 1, "rotation": 90 },
+        { "id": "D", "type": "corner", "x": 2, "y": 1, "rotation": 180 },
+        { "id": "E", "type": "line", "x": 2, "y": 2, "rotation": 0 },
+        { "id": "F", "type": "line", "x": 2, "y": 3, "rotation": 0 },
+        { "id": "G", "type": "corner", "x": 2, "y": 4, "rotation": 90 },
+        { "id": "H", "type": "line", "x": 3, "y": 4, "rotation": 90 },
+        { "id": "I", "type": "line", "x": 4, "y": 4, "rotation": 90 },
+        { "id": "J", "type": "corner", "x": 5, "y": 4, "rotation": 270 }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Hard 2",
+      "difficulty": 3,
+      "hints": "Mirrored snake path from the opposite corner.",
+      "tiles": [
+        { "id": "S", "type": "source", "x": 5, "y": 0, "rotation": 0, "locked": true },
+        { "id": "C", "type": "consumer", "x": 0, "y": 5, "rotation": 0, "locked": true },
+        { "id": "A", "type": "corner", "x": 5, "y": 1, "rotation": 180 },
+        { "id": "B", "type": "line", "x": 4, "y": 1, "rotation": 90 },
+        { "id": "D", "type": "corner", "x": 3, "y": 1, "rotation": 270 },
+        { "id": "E", "type": "line", "x": 3, "y": 2, "rotation": 0 },
+        { "id": "F", "type": "line", "x": 3, "y": 3, "rotation": 0 },
+        { "id": "G", "type": "corner", "x": 3, "y": 4, "rotation": 180 },
+        { "id": "H", "type": "line", "x": 2, "y": 4, "rotation": 90 },
+        { "id": "I", "type": "line", "x": 1, "y": 4, "rotation": 90 },
+        { "id": "J", "type": "corner", "x": 0, "y": 4, "rotation": 90 }
+      ]
+    }
+  ]
+}
